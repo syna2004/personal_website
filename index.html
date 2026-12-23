@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>body{margin:0}</style>
 <title>Syna's pond</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Syna's personal portfolio website. A painted water lily pond fades in with a greeting, and each project sits on a lily pad that opens into a description and link. Soft blue, pink, green, black and white.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
-<style>
+<style>body{margin:0}
 /* Layout: painted pond hero, then staggered lily pads on water; details open in a card */
 :root{--water:#dcebf6;--water2:#c6dfee;--ink:#10151a;--paper:#fff;--pink:#f2a7c3;--rose:#a83e6b;--blue:#3f6f9f;--leaf:#8fbf8a;--leaf2:#6ea473;
 --display:"Cormorant Garamond",Georgia,serif;--body:"Nunito Sans",system-ui,sans-serif}
@@ -49,62 +48,57 @@ dialog a{color:var(--blue);font-weight:700}
 dialog button{font:700 .95rem var(--body);border:0;border-radius:99px;padding:9px 22px;background:var(--ink);color:var(--paper);cursor:pointer;margin-top:12px}
 footer{text-align:center;padding-block:28px;background:var(--water2);font-family:var(--display);font-style:italic;font-size:1.25rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--paper) 62%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;padding:5px 12px;border-radius:99px}
+nav a:hover,nav a[aria-current]{background:#fbd3e2;color:#10151a}
+.about{max-width:60ch;margin:0 auto 64px;text-align:center}
+.about h2{margin-bottom:12px}
+a.pad{text-decoration:none;color:var(--ink)}
+.page{max-width:720px;margin:0 auto;padding:110px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));min-height:70vh}
+.page h1{font-size:clamp(2.8rem,9vw,4.5rem);text-shadow:none;text-align:center;margin-bottom:32px}
+.sheet{background:var(--paper);border-radius:24px;padding:8px 28px;margin-bottom:20px}
+.sheet h2{font-size:1.7rem;text-align:left;margin:16px 0 4px}
+.sheet a{color:var(--blue)}
 </style>
 </head>
 <body>
- 
+<nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="resume.html">Resume</a><a href="artwork.html">Artwork</a><a href="books.html">Books</a><a href="projects.html">Projects</a><a href="hello.html">Say hello</a></nav>
 <header class="hero">
   <canvas id="scene" aria-hidden="true"></canvas><div class="veil"></div>
   <div class="hello">
     <h1>Hi, I'm Syna</h1>
-    <p>Applied math grad from UC San Diego, with minors in computer science and economics.</p>
-    <a href="#projects" id="go">See my work</a>
+    <p>Welcome to my little corner of the internet.</p>
+    <a href="#explore" id="go">Explore my pond</a>
   </div>
 </header>
-<main id="projects">
-  <h2>My work</h2>
-  <p class="sub">Tap a lily pad to read more.</p>
+<main id="explore">
+  <section class="about" aria-labelledby="am">
+    <h2 id="am">About me</h2>
+    <p>I studied applied mathematics at UC San Diego, with minors in computer science and economics, and graduated in June 2026. I have interned in tech and business consulting, AI solutions and product design.</p>
+  </section>
+  <h2>Explore</h2>
+  <p class="sub">Choose a lily pad.</p>
   <ul class="pond" id="pond"></ul>
 </main>
 <footer>Thanks for visiting my pond.</footer>
-<dialog id="card" aria-labelledby="t">
-  <h3 id="t"></h3><div class="tag" id="g"></div><p id="d"></p><p id="l"></p>
-  <form method="dialog"><button>Close</button></form>
-</dialog>
- 
 <script>
-// EDIT YOUR PROJECTS HERE. Leave url as "" if a project is private.
-const projects = [
- {title:"AI solutions", tag:"Techxotica Analytics", about:"[Add the problem, what you built, the tools you used and what changed.]", url:""},
- {title:"Tech consulting", tag:"Deloitte", about:"[Add what you worked on and your part in it, without confidential client details.]", url:""},
- {title:"Business consulting", tag:"Ernst & Young", about:"[Add the question you tackled, your approach and the outcome.]", url:""},
- {title:"Product design", tag:"IKEA", about:"[Add the brief, your design process and what you made.]", url:""},
- {title:"Advising", tag:"Cornerstone Community Consultants", about:"[Add the teams you advise and what they delivered.]", url:""},
- {title:"Your project", tag:"Personal or class work", about:"[Add a short story of the project. Paste its link into url to show a button.]", url:""}
-];
- 
 const $ = id => document.getElementById(id);
+const pads = [['resume.html', 'Resume', 'Where I have studied and worked'], ['artwork.html', 'Artwork', 'Things I have made'], ['books.html', 'Books', 'What I have read'], ['projects.html', 'Projects', 'Things I have built'], ['hello.html', 'Say hello', 'Get in touch']];
 const flower = '<svg class="bloom" viewBox="-50 -50 100 100" aria-hidden="true">' +
   [0,45,90,135,180,225,270,315].map(a=>`<ellipse cy="-23" rx="11" ry="24" fill="#f7bdd3" stroke="#fff" stroke-width="2" transform="rotate(${a})"/>`).join('') +
   '<circle r="12" fill="#fff"/><circle r="6" fill="#f2d675"/></svg>';
- 
-projects.forEach((p,i)=>{
-  const li=document.createElement('li'), b=document.createElement('button');
-  b.className='pad'; b.type='button';
-  b.style.setProperty('--turn', (i*67)%360+'deg');
-  b.innerHTML=(i%2===0?flower:'')+'<span class="label"><b></b><span></span></span>';
-  b.querySelector('b').textContent=p.title;
-  b.querySelector('.label span').textContent=p.tag;
-  b.onclick=()=>{
-    $('t').textContent=p.title; $('g').textContent=p.tag; $('d').textContent=p.about;
-    $('l').textContent='';
-    if(p.url){const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.textContent='See the full project';$('l').append(a);}
-    $('card').showModal();
-  };
-  li.append(b); $('pond').append(li);
+
+pads.forEach(([href,title,tag],i)=>{
+  const li=document.createElement('li'), a=document.createElement('a');
+  a.className='pad'; a.href=href; a.style.setProperty('--turn',(i*67)%360+'deg');
+  a.innerHTML=(i%2===0?flower:'')+'<span class="label"><b></b><span></span></span>';
+  a.querySelector('b').textContent=title; a.querySelector('.label span').textContent=tag;
+  li.append(a); $('pond').append(li);
 });
-$('go').onclick=e=>{e.preventDefault();$('projects').scrollIntoView();};
- 
+$('go').onclick=e=>{e.preventDefault();$('explore').scrollIntoView();};
+
 // The painted pond (drawn in code, so there is no image file to host)
 function paint(){
   const c=$('scene'), w=c.clientWidth, h=c.clientHeight, r=Math.min(devicePixelRatio||1,2);
@@ -140,4 +134,3 @@ draw(); addEventListener('resize',draw);
 </script>
 </body>
 </html>
- 
