@@ -50,10 +50,18 @@ footer{text-align:center;padding-block:28px;background:var(--water2);font-family
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 
+.about{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;padding:48px 24px}
+.photo{position:relative;width:200px;height:200px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--paper);border:6px solid #f2a7c3;overflow:hidden;font:italic 1.2rem var(--display);color:var(--blue)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-text{flex:1 1 280px;min-width:0;text-align:left}
+.about-text h2{text-align:left}
+.lily{position:absolute;pointer-events:none;width:92px}
+.lily.a{top:-12px;left:-18px}.lily.b{bottom:-8px;right:-6px;width:112px}.lily.c{top:0;right:8%;width:56px}
+@media (max-width:600px){.about-text,.about-text h2{text-align:center}.lily{width:60px}.lily.b{width:70px}.lily.a{left:0}.lily.b{right:0}.lily.c{right:2px}}
 nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--paper) 62%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;padding:5px 12px;border-radius:99px}
 nav a:hover,nav a[aria-current]{background:#fbd3e2;color:#10151a}
-.about{max-width:60ch;margin:0 auto 64px;text-align:center}
+.about{max-width:760px;margin:0 auto 64px}
 .about h2{margin-bottom:12px}
 a.pad{text-decoration:none;color:var(--ink)}
 .page{max-width:720px;margin:0 auto;padding:110px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));min-height:70vh}
@@ -75,8 +83,12 @@ a.pad{text-decoration:none;color:var(--ink)}
 </header>
 <main id="explore">
   <section class="about" aria-labelledby="am">
-    <h2 id="am">About me</h2>
-    <p>I studied applied mathematics at UC San Diego, with minors in computer science and economics, and graduated in June 2026. I have interned in tech and business consulting, AI solutions and product design.</p>
+    <svg class="lily a" viewBox="-60 -45 120 80" aria-hidden="true"><path d="M0 14 L-46.2 2.7 A56 20 0 1 1 -55.7 12.0 Z" fill="#8fbf8a"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(-80)"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(-48)"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(48)"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(80)"/><ellipse cy="-18" rx="8" ry="20" fill="#fbd3e2" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(-24)"/><ellipse cy="-18" rx="8" ry="20" fill="#fbd3e2" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(0)"/><ellipse cy="-18" rx="8" ry="20" fill="#fbd3e2" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(24)"/><circle cy="6" r="6" fill="#f2d675"/></svg><svg class="lily c" viewBox="-60 -45 120 80" aria-hidden="true"><path d="M0 14 L53.9 8.6 A56 20 0 1 1 40.1 0.0 Z" fill="#8fbf8a"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(-80)"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(-48)"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(48)"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(80)"/><ellipse cy="-18" rx="8" ry="20" fill="#fbd3e2" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(-24)"/><ellipse cy="-18" rx="8" ry="20" fill="#fbd3e2" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(0)"/><ellipse cy="-18" rx="8" ry="20" fill="#fbd3e2" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(24)"/><circle cy="6" r="6" fill="#f2d675"/></svg><svg class="lily b" viewBox="-60 -45 120 80" aria-hidden="true"><path d="M0 14 L-23.1 32.2 A56 20 0 1 1 4.2 33.9 Z" fill="#8fbf8a"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(-80)"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(-48)"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(48)"/><ellipse cy="-18" rx="8" ry="20" fill="#f2a7c3" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(80)"/><ellipse cy="-18" rx="8" ry="20" fill="#fbd3e2" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(-24)"/><ellipse cy="-18" rx="8" ry="20" fill="#fbd3e2" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(0)"/><ellipse cy="-18" rx="8" ry="20" fill="#fbd3e2" stroke="#fff" stroke-width="1.5" transform="translate(0 8) rotate(24)"/><circle cy="6" r="6" fill="#f2d675"/></svg>
+    <div class="photo"><span>I have not picked a photo yet</span><img src="me.jpg" alt="Syna" onerror="this.remove()"></div>
+    <div class="about-text">
+      <h2 id="am">About me</h2>
+      <p>I studied applied mathematics at UC San Diego, with minors in computer science and economics, and graduated in June 2026. I have interned in tech and business consulting, AI solutions and product design.</p>
+    </div>
   </section>
   <h2>Explore</h2>
   <p class="sub">Choose a lily pad.</p>
@@ -92,7 +104,7 @@ const flower = '<svg class="bloom" viewBox="-50 -50 100 100" aria-hidden="true">
 
 pads.forEach(([href,title,tag],i)=>{
   const li=document.createElement('li'), a=document.createElement('a');
-  a.className='pad'; a.href=href; a.style.setProperty('--turn',(i*67)%360+'deg');
+  a.className='pad'; a.href=href; a.style.setProperty('--turn',[20,150,265,75,210][i%5]+'deg');
   a.innerHTML=(i%2===0?flower:'')+'<span class="label"><b></b><span></span></span>';
   a.querySelector('b').textContent=title; a.querySelector('.label span').textContent=tag;
   li.append(a); $('pond').append(li);
